@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吾爱破解版官网入口_软件技术交流视频社区_正版软件资源分享</title>
+<meta name="description" content="吾爱破解版官网入口是专注软件技术交流与正版软件资源分享的原创视频社区，为开发者与企业搭建高品质内容生态，汇聚技术教程、深度测评与创作者故事。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M20 44V26h8v18h-8zm10-8 8-10h8L36 44h-6l-10-8z' fill='%234ade80'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-soft:#151c26;
+  --panel:#1a2330;
+  --line:#2b3746;
+  --text:#e8eef6;
+  --muted:#95a3b8;
+  --accent:#4ade80;
+  --accent-2:#38bdf8;
+  --warm:#fbbf24;
+  --radius:14px;
+  --maxw:1180px;
+  --stick:96px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{scroll-margin-top:var(--stick)}
+
+/* ---------- 吸顶：公告条 + 页头 ---------- */
+.sticky-head{position:sticky;top:0;z-index:100}
+.announce{
+  background:linear-gradient(90deg,#12351f,#0f2b33 55%,#1a2330);
+  border-bottom:1px solid #24413a;
+  font-size:13px;
+}
+.announce .wrap{display:flex;align-items:center;gap:12px;min-height:38px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.announce .tag{
+  background:var(--accent);color:#062b16;font-weight:700;font-size:11px;
+  padding:2px 8px;border-radius:999px;letter-spacing:.5px;flex:none;
+}
+.announce p{color:#c6d6cf;font-size:13px}
+.announce b{color:#eafff3;font-weight:600}
+.announce .ann-list{display:flex;gap:22px;flex-wrap:wrap;overflow:hidden}
+.announce .ann-list li{white-space:nowrap;color:#a9c4b8;font-size:12.5px}
+.announce .ann-list li::before{content:"•";color:var(--accent);margin-right:6px}
+
+.header{
+  background:rgba(13,17,23,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.5px;flex:none}
+.logo .mark{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#062b16;font-size:16px;font-weight:900;
+}
+.logo small{font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:2px}
+.nav{display:flex;gap:4px;margin-left:8px;flex:1;flex-wrap:wrap}
+.nav a{
+  font-size:14px;color:#c3cee0;padding:7px 12px;border-radius:9px;transition:.18s;
+  white-space:nowrap;
+}
+.nav a:hover{background:#1f2b3a;color:#fff}
+.nav a.on{color:var(--accent);background:#152a20}
+.head-tools{display:flex;align-items:center;gap:10px;flex:none}
+.search{position:relative}
+.search input{
+  background:#111a24;border:1px solid var(--line);color:var(--text);
+  border-radius:999px;padding:8px 14px 8px 34px;width:190px;font-size:13px;outline:none;transition:.2s;
+}
+.search input:focus{border-color:var(--accent);width:230px;background:#0f1a16}
+.search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted)}
+.search-msg{
+  position:absolute;top:44px;right:0;background:#1b2836;border:1px solid var(--line);
+  border-radius:10px;padding:9px 14px;font-size:12.5px;color:#b9c8db;white-space:nowrap;
+  display:none;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.45)
+}
+.search-msg.show{display:block}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+  padding:9px 18px;border-radius:999px;transition:.2s;white-space:nowrap;
+}
+.btn-main{background:var(--accent);color:#062b16}
+.btn-main:hover{background:#6ee79b;transform:translateY(-1px)}
+.btn-ghost{border:1px solid #35475c;color:#cfe0f2}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.burger{display:none;font-size:22px;padding:4px 8px;color:#cfe0f2}
+.mobile-nav{display:none;border-top:1px solid var(--line);background:#101821}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:12px 22px;border-bottom:1px solid #1b2532;font-size:14px;color:#c3cee0}
+.mobile-nav a:last-child{border-bottom:none}
+
+/* ---------- 通用标题 ---------- */
+.sec{padding:66px 0}
+.sec-head{margin-bottom:32px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;
+  color:var(--accent);text-transform:uppercase;font-weight:700;margin-bottom:12px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
+h2{font-size:clamp(22px,2.7vw,30px);line-height:1.32;font-weight:800;letter-spacing:.3px}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:760px;font-size:14.5px}
+h3{font-size:17px;font-weight:700;line-height:1.45}
+.kw{color:var(--accent);font-weight:600}
+
+/* ---------- 首屏：左文右侧大图 + 数据条 ---------- */
+.hero{padding:52px 0 40px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;width:520px;height:520px;right:-140px;top:-180px;
+  background:radial-gradient(circle,rgba(74,222,128,.16),transparent 68%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:6fr 4fr;gap:44px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#9fe8bc;
+  background:#12241b;border:1px solid #1f4433;padding:5px 13px;border-radius:999px;margin-bottom:20px;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.14;font-weight:900;letter-spacing:-.5px;margin-bottom:18px}
+h1 span{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{color:#b7c5d8;font-size:15.5px;max-width:560px;margin-bottom:18px}
+.hero-desc{
+  color:#8fa0b6;font-size:14px;border-left:2px solid #29473a;padding-left:16px;margin-bottom:26px;max-width:580px;
+}
+.hero-desc b{color:#cfe0f2;font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{
+  background:linear-gradient(160deg,#17222e,#131b25);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 16px 14px;transition:.22s;
+}
+.stat:hover{border-color:#39604d;transform:translateY(-3px)}
+.stat .num{font-size:clamp(20px,2.4vw,26px);font-weight:900;color:#eafff3;letter-spacing:-.5px}
+.stat .num em{font-size:13px;font-style:normal;color:var(--accent);margin-left:3px}
+.stat .lb{font-size:12px;color:var(--muted);margin-top:2px}
+.hero-visual{position:relative}
+.hero-visual .frame{
+  border-radius:20px;overflow:hidden;border:1px solid #2f4356;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9);background:#0f1620;
+}
+.hero-visual .frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero-visual .float-card{
+  position:absolute;left:-26px;bottom:26px;background:rgba(18,27,36,.94);
+  border:1px solid #33465b;border-radius:13px;padding:12px 15px;backdrop-filter:blur(8px);
+  max-width:230px;
+}
+.float-card .fc-t{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.float-card .fc-b{font-size:13px;color:#dbe6f3;margin-top:3px;line-height:1.5}
+.hero-visual .badge-play{
+  position:absolute;right:16px;top:16px;background:rgba(9,16,12,.78);border:1px solid #2f5c44;
+  border-radius:999px;padding:5px 12px;font-size:11.5px;color:#9fe8bc;letter-spacing:.5px;
+}
+
+/* ---------- 视频区：一幅重点大图 + 文字列表 ---------- */
+.s-feature{background:linear-gradient(180deg,#0d1117,#101821 40%,#0d1117)}
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:start}
+.focus-main{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:.25s;
+}
+.focus-main:hover{transform:translateY(-4px);border-color:#3a5f4c;box-shadow:0 24px 50px -24px rgba(0,0,0,.85)}
+.focus-main .cover{position:relative}
+.focus-main .cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.focus-main .cover .play{
+  position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 40%,rgba(6,12,9,.7));
+}
+.focus-main .cover .play b{
+  width:60px;height:60px;border-radius:50%;background:rgba(74,222,128,.92);color:#062b16;
+  display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 10px rgba(74,222,128,.14);
+}
+.focus-main .body{padding:20px 22px 22px}
+.chip{
+  display:inline-block;font-size:11.5px;color:#9fe8bc;background:#13251c;border:1px solid #24452f;
+  padding:2px 9px;border-radius:6px;margin-right:6px;margin-bottom:8px;
+}
+.chip.blue{color:#a5dcf5;background:#10222c;border-color:#22475a}
+.chip.warm{color:#f7d488;background:#2a2314;border-color:#4a3d1c}
+.focus-main h3{font-size:20px;margin:4px 0 10px}
+.focus-main p{font-size:14px;color:#93a4ba;margin-bottom:14px}
+.meta{display:flex;align-items:center;gap:14px;font-size:12.5px;color:#7f8fa6;flex-wrap:wrap}
+.meta .au{color:#b6c8de}
+.meta .sep{width:3px;height:3px;border-radius:50%;background:#4b5b6e}
+.act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.act button{
+  font-size:12.5px;color:#a9bad0;border:1px solid #2e3f52;padding:6px 13px;border-radius:999px;transition:.18s;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.act button:hover{border-color:var(--accent);color:var(--accent)}
+.act button.on{background:#153024;border-color:#2c6a48;color:#8ff0b3}
+.vlist{display:flex;flex-direction:column;gap:2px}
+.vitem{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 4px;border-bottom:1px solid #1e2836;
+  transition:.18s;
+}
+.vitem:last-child{border-bottom:none}
+.vitem:hover{background:#121b25;border-radius:10px;padding-left:10px;padding-right:10px}
+.vitem .idx{
+  font-size:19px;font-weight:900;color:#2f4154;letter-spacing:-1px;width:30px;flex:none;padding-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.vitem:hover .idx{color:var(--accent)}
+.vitem h4{font-size:15px;font-weight:700;line-height:1.5;margin-bottom:5px}
+.vitem:hover h4{color:#c9f5da}
+.vitem p{font-size:12.8px;color:#8697ad;line-height:1.6;margin-bottom:7px}
+.vitem .meta{font-size:11.8px}
+.vitem .act{margin-top:8px}
+.vitem .act button{font-size:11.5px;padding:4px 10px}
+
+/* ---------- 关键词解析 ---------- */
+.s-parse{background:#111821;border-top:1px solid #1b2634;border-bottom:1px solid #1b2634}
+.parse-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:44px}
+.parse-aside{position:sticky;top:calc(var(--stick) + 20px);align-self:start}
+.parse-toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.parse-toc .tt{font-size:12.5px;letter-spacing:1.5px;color:var(--accent);font-weight:700;margin-bottom:12px}
+.parse-toc a{display:block;font-size:13.5px;color:#a7b7cb;padding:7px 0;border-bottom:1px dashed #232f3d}
+.parse-toc a:last-child{border-bottom:none}
+.parse-toc a:hover{color:var(--accent)}
+.parse-body p{color:#a3b3c7;font-size:14.5px;margin-bottom:16px}
+.parse-body h3{font-size:18px;margin:30px 0 12px;padding-left:13px;border-left:3px solid var(--accent)}
+.parse-body h3:first-child{margin-top:0}
+.parse-body strong{color:#dbe8f6;font-weight:600}
+.parse-quote{
+  background:#131e28;border-left:3px solid var(--accent-2);border-radius:0 10px 10px 0;
+  padding:14px 18px;color:#a9c3d6;font-size:13.5px;margin:18px 0;
+}
+
+/* ---------- 专题 ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.topic{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:22px 20px;
+  display:flex;flex-direction:column;transition:.22s;
+}
+.topic:hover{transform:translateY(-4px);border-color:#355046}
+.topic .status{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#9fe8bc;margin-bottom:12px;
+}
+.topic .status i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.topic .status.done{color:#8fb6d8}
+.topic .status.done i{background:var(--accent-2)}
+.topic h3{font-size:16.5px;margin-bottom:8px;line-height:1.45}
+.topic>p{font-size:13px;color:#8c9db3;margin-bottom:14px;flex:1}
+.topic ul{border-top:1px dashed #26313f;padding-top:12px}
+.topic ul li{font-size:12.8px;color:#a6b8cd;padding:5px 0 5px 14px;position:relative;line-height:1.55}
+.topic ul li::before{content:"›";position:absolute;left:0;color:var(--accent)}
+.topic ul li span{color:#6f8095;font-size:11.5px;margin-left:6px}
+
+/* ---------- 作者矩阵 ---------- */
+.s-author{background:linear-gradient(180deg,#0e151d,#0d1117)}
+.author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.author{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:16px;padding:20px;transition:.22s;
+}
+.author:hover{border-color:#3a5f4c;background:#16212c}
+.avatar{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  font-weight:800;font-size:19px;flex:none;color:#062b16;
+}
+.a1{background:linear-gradient(135deg,#4ade80,#22d3ee)}
+.a2{background:linear-gradient(135deg,#fbbf24,#fb7185);color:#3a1a02}
+.a3{background:linear-gradient(135deg,#93c5fd,#818cf8);color:#0b1a3a}
+.a4{background:linear-gradient(135deg,#f9a8d4,#c084fc);color:#36103a}
+.author .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15.5px}
+.author .nm em{font-size:11px;font-style:normal;color:#9fe8bc;border:1px solid #2b5a40;border-radius:5px;padding:0 6px;font-weight:500}
+.author .field{font-size:12.5px;color:var(--accent);margin:3px 0 8px}
+.author .desc{font-size:13px;color:#8c9db3;line-height:1.65;margin-bottom:10px}
+.author .nums{display:flex;gap:16px;font-size:12px;color:#7d8ea3}
+.author .nums b{color:#cfdcec;font-weight:700}
+.author .more{font-size:12px;color:var(--accent-2);margin-top:8px;display:inline-block}
+
+/* ---------- 榜单 + 评论 ---------- */
+.s-board{background:#111821;border-top:1px solid #1b2634}
+.board-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.rank-list li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  padding:13px 4px;border-bottom:1px solid #1f2a37;
+}
+.rank-list li:last-child{border:none}
+.rk{font-size:14px;font-weight:900;width:24px;text-align:center;color:#4a5e74;font-variant-numeric:tabular-nums}
+.rank-list li:nth-child(1) .rk{color:var(--warm)}
+.rank-list li:nth-child(2) .rk{color:#c6d4e4}
+.rank-list li:nth-child(3) .rk{color:#d08a5e}
+.rank-list .rt{font-size:14px;line-height:1.5}
+.rank-list .rt small{display:block;font-size:11.8px;color:#7b8ca1;margin-top:2px}
+.growth{font-size:12px;color:var(--accent);font-weight:700}
+.comments{display:flex;flex-direction:column;gap:14px}
+.cmt{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:13px;padding:15px 17px;
+  transition:.2s;
+}
+.cmt:hover{border-color:#33475a}
+.cmt .ch{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.cmt .ch .mini{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;
+  font-weight:800;color:#08130d;background:linear-gradient(135deg,#4ade80,#38bdf8);flex:none;
+}
+.cmt .ch .cn{font-size:13.5px;font-weight:700}
+.cmt .ch .ct{font-size:11.5px;color:#6f8095;margin-left:auto}
+.cmt p{font-size:13.3px;color:#9db0c6;line-height:1.7}
+.cmt .stars{color:var(--warm);font-size:12px;letter-spacing:1px;margin-top:6px}
+
+/* ---------- FAQ / 动态 / 合作 ---------- */
+.s-aux{background:#0d1117}
+.aux-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+details{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;margin-bottom:10px;overflow:hidden;
+}
+details[open]{border-color:#33566a}
+summary{
+  list-style:none;cursor:pointer;padding:14px 18px;font-size:14px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:17px;color:var(--accent);font-weight:400;flex:none;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .dc{padding:0 18px 16px;font-size:13.2px;color:#8c9db3;line-height:1.75}
+.dyn li{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed #212c39;
+}
+.dyn li:last-child{border:none}
+.dyn .dt{font-size:11.5px;color:#7f8fa6;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.dyn .dd{font-size:13.5px;color:#b3c3d7;line-height:1.6}
+.dyn .dd b{color:#8ff0b3;font-weight:600;margin-right:6px}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.partners div{
+  background:#141d27;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  font-size:12.8px;color:#9fb1c6;display:flex;align-items:center;gap:8px;
+}
+.partners div span{width:6px;height:6px;border-radius:2px;background:var(--accent-2);flex:none}
+
+/* ---------- 页脚 ---------- */
+footer{background:#0a0e13;border-top:1px solid #1b2634;padding:52px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:36px}
+.foot-brand .logo{margin-bottom:14px}
+.foot-brand p{font-size:13px;color:#788a9f;line-height:1.8;max-width:320px}
+.foot-col h4{font-size:13px;color:#cfdcec;margin-bottom:14px;letter-spacing:.5px}
+.foot-col a,.foot-col span{display:block;font-size:12.8px;color:#7f91a7;padding:5px 0}
+.foot-col a:hover{color:var(--accent)}
+.copy{
+  border-top:1px solid #1a2430;padding-top:22px;display:flex;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;font-size:12px;color:#63748a;
+}
+.copy .lic{color:#5a6a7e}
+
+/* ---------- 弹层 / Toast / 回到顶部 ---------- */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(4,8,12,.72);backdrop-filter:blur(4px);z-index:200;
+  display:none;place-items:center;padding:20px;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#141d27;border:1px solid #35485c;border-radius:16px;max-width:460px;width:100%;
+  padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.6);
+}
+.modal h3{font-size:17px;margin-bottom:10px}
+.modal p{font-size:13.5px;color:#93a4ba;margin-bottom:18px;line-height:1.7}
+.modal textarea,.modal input{
+  width:100%;background:#0e1620;border:1px solid #2b3b4d;border-radius:9px;color:var(--text);
+  padding:10px 13px;font-size:13.5px;font-family:inherit;resize:vertical;outline:none;margin-bottom:14px;
+}
+.modal textarea:focus,.modal input:focus{border-color:var(--accent)}
+.modal .m-act{display:flex;gap:10px;justify-content:flex-end}
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);z-index:300;
+  background:#1d2f26;border:1px solid #2f6a48;color:#a9f0c5;font-size:13px;
+  padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.totop{
+  position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:12px;
+  background:#1b2836;border:1px solid #2e4054;color:#b9cbe0;display:grid;place-items:center;
+  font-size:16px;z-index:90;opacity:0;pointer-events:none;transition:.25s;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:960px){
+  .hero-grid,.focus-grid,.parse-grid,.board-grid,.aux-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .hero-visual{order:-1;max-width:520px}
+  .hero-visual .float-card{left:12px;bottom:12px}
+  .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parse-aside{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  .burger{display:block}
+  .search input{width:130px}
+  .search input:focus{width:160px}
+}
+@media(max-width:640px){
+  :root{--stick:92px}
+  .sec{padding:48px 0}
+  .announce .ann-list{display:none}
+  .announce p{font-size:12px}
+  .header .wrap{min-height:54px;gap:10px}
+  .logo small{display:none}
+  .head-tools .btn-main{display:none}
+  .search input{width:112px;padding-left:30px}
+  .search input:focus{width:136px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .hero{padding:34px 0 26px}
+  .hero-actions .btn{padding:8px 15px;font-size:13px}
+  .topic-grid,.author-grid,.partners,.foot-grid{grid-template-columns:minmax(0,1fr)}
+  .author{padding:16px}
+  .author .desc{font-size:12.5px}
+  .foot-grid{gap:26px}
+  .copy{flex-direction:column;gap:6px}
+  .vitem h4{font-size:14.2px}
+  h1{font-size:28px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-head">
+  <div class="announce">
+    <div class="wrap">
+      <span class="tag">官方发布</span>
+      <p><b>吾爱破解版官网入口</b> 内容生态 11 月更新：新增 26 期原创技术视频，创作者激励计划第二期开放报名。</p>
+      <ul class="ann-list">
+        <li>「逆向工程入门」专题第 8 期上线</li>
+        <li>移动端深色模式全面适配</li>
+        <li>投稿通道新增脚本模板下载</li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a href="#top" class="logo">
+        <span class="mark">吾</span>
+        <span>吾爱破解版<br><small>VIDEO COMMUNITY</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#top" class="on">首页</a>
+        <a href="#feature">精品内容</a>
+        <a href="#parse">技术解析</a>
+        <a href="#topics">专题企划</a>
+        <a href="#authors">创作者</a>
+        <a href="#board">榜单口碑</a>
+        <a href="#faq">帮助中心</a>
+      </nav>
+      <div class="head-tools">
+        <div class="search">
+          <span class="ic">⌕</span>
+          <input type="search" id="searchInput" placeholder="搜索技术教程 / 测评" aria-label="站内搜索">
+          <div class="search-msg" id="searchMsg"></div>
+        </div>
+        <button class="btn btn-main" data-open="submit">我要投稿</button>
+        <button class="burger" id="burger" aria-label="展开导航">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#top">首页</a>
+      <a href="#feature">精品内容</a>
+      <a href="#parse">技术解析</a>
+      <a href="#topics">专题企划</a>
+      <a href="#authors">创作者</a>
+      <a href="#board">榜单口碑</a>
+      <a href="#faq">帮助中心</a>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+<!-- S2 品牌首屏 -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-badge"><i></i>官方网站 · 正版内容 · 持续运营中</div>
+      <h1>吾爱破解版官网入口<br><span>软件技术交流视频社区</span></h1>
+      <p class="hero-lead">一个以原创视频为载体的技术内容平台，围绕软件使用、逆向分析、安全防护与编程实战，记录创作者的真实研究过程，也为企业提供专业的技术表达空间。</p>
+      <div class="hero-desc">
+        作为深耕软件技术垂直领域的<b>品牌官网</b>，我们坚持品质与口碑并行：所有教程经过复核，所有素材注明来源，所有观点允许被讨论。这里既讲方法，也讲边界。
+      </div>
+      <div class="hero-actions">
+        <a href="#feature" class="btn btn-main">观看精品内容</a>
+        <a href="#authors" class="btn btn-ghost">认识创作者</a>
+        <button class="btn btn-ghost" data-open="share">分享本站</button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" data-count="1860">0<em>+</em></div>
+          <div class="lb">原创技术视频</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="124">0<em>位</em></div>
+          <div class="lb">认证创作者</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="97">0<em>%</em></div>
+          <div class="lb">内容复核通过率</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame">
+        <img alt="吾爱破解版官网入口技术视频社区主视觉，多屏并列展示代码编辑器与逆向分析工作台" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 650'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23102218'/%3E%3Cstop offset='0.55' stop-color='%230f1a26'/%3E%3Cstop offset='1' stop-color='%2313252e'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234ade80' stop-opacity='0.9'/%3E%3Cstop offset='1' stop-color='%2338bdf8' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='520' height='650' fill='url(%23bg)'/%3E%3Cg stroke='%23223a33' stroke-width='1' opacity='0.55'%3E%3Cpath d='M0 120h520M0 260h520M0 400h520M0 540h520M120 0v650M260 0v650M400 0v650'/%3E%3C/g%3E%3Crect x='44' y='70' width='300' height='176' rx='10' fill='%230c1720' stroke='%232f4f43'/%3E%3Crect x='44' y='70' width='300' height='26' rx='10' fill='%23152921'/%3E%3Ccircle cx='60' cy='83' r='4' fill='%234ade80'/%3E%3Ccircle cx='74' cy='83' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='88' cy='83' r='4' fill='%2338bdf8'/%3E%3Cg fill='%234ade80' opacity='0.85'%3E%3Crect x='62' y='114' width='64' height='7' rx='3'/%3E%3Crect x='134' y='114' width='110' height='7' rx='3' fill='%2338bdf8'/%3E%3Crect x='62' y='132' width='150' height='7' rx='3' fill='%233d5b52'/%3E%3Crect x='80' y='150' width='96' height='7' rx='3' fill='%233d5b52'/%3E%3Crect x='80' y='168' width='176' height='7' rx='3' fill='%232f4f43'/%3E%3Crect x='62' y='186' width='120' height='7' rx='3' fill='%23fbbf24'/%3E%3Crect x='62' y='204' width='76' height='7' rx='3' fill='%233d5b52'/%3E%3C/g%3E%3Crect x='366' y='132' width='112' height='112' rx='12' fill='%230f2129' stroke='%232c5660'/%3E%3Cpath d='M400 172l14 26 14-26' stroke='%234ade80' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='422' cy='214' r='26' stroke='%2338bdf8' stroke-width='2' fill='none' opacity='0.6'/%3E%3Crect x='44' y='286' width='434' height='118' rx='12' fill='%230d1922' stroke='%23263d47'/%3E%3Cpath d='M64 372l52-46 44 26 40-38 46 34 46-52 40 32 44-22 40 26' stroke='url(%23gl)' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cg fill='%234ade80'%3E%3Ccircle cx='116' cy='326' r='3.5'/%3E%3Ccircle cx='200' cy='352' r='3.5'/%3E%3Ccircle cx='286' cy='314' r='3.5'/%3E%3Ccircle cx='372' cy='346' r='3.5'/%3E%3C/g%3E%3Crect x='44' y='432' width='200' height='150' rx='12' fill='%23132026' stroke='%232c4650'/%3E%3Ccircle cx='144' cy='492' r='26' fill='none' stroke='%234ade80' stroke-width='3'/%3E%3Cpath d='M136 482l18 10-18 10z' fill='%234ade80'/%3E%3Crect x='88' y='534' width='112' height='6' rx='3' fill='%233a5a52'/%3E%3Crect x='110' y='550' width='68' height='6' rx='3' fill='%232f4a44'/%3E%3Crect x='266' y='432' width='212' height='150' rx='12' fill='%23122129' stroke='%232c4650'/%3E%3Cg fill='%233d5b52'%3E%3Crect x='288' y='460' width='168' height='8' rx='4'/%3E%3Crect x='288' y='480' width='130' height='8' rx='4'/%3E%3Crect x='288' y='500' width='152' height='8' rx='4' fill='%2338bdf8' opacity='0.55'/%3E%3Crect x='288' y='520' width='96' height='8' rx='4'/%3E%3Crect x='288' y='540' width='140' height='8' rx='4'/%3E%3C/g%3E%3Ccircle cx='452' cy='466' r='7' fill='%23fbbf24' opacity='0.8'/%3E%3C/svg%3E">
+      </div>
+      <div class="badge-play">高清 · 原创 · 已复核</div>
+      <div class="float-card">
+        <div class="fc-t">本周焦点</div>
+        <div class="fc-b">《静态分析工作流》第 6 集：从样本特征到报告输出</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 精品内容：一幅重点大图 + 文字列表 -->
+<section class="sec s-feature" id="feature">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">精品内容</div>
+      <h2>吾爱破解版官网入口的原创视频精选</h2>
+      <p>每一条内容都由社区创作者创作、由编辑部复核。我们更关心方法是否讲清楚，而不是标题是否足够响。以下为本期重点推荐与最新技术条目。</p>
+    </div>
+
+    <div class="focus-grid">
+      <article class="focus-main">
+        <div class="cover">
+          <img alt="重点推荐视频封面：逆向分析工作流演示者在多窗口调试器中定位函数调用路径" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='c1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230c1a22'/%3E%3Cstop offset='1' stop-color='%23162b2c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23c1)'/%3E%3Cg opacity='0.4' stroke='%2326464a' stroke-width='1'%3E%3Cpath d='M0 90h800M0 180h800M0 270h800M0 360h800M160 0v450M320 0v450M480 0v450M640 0v450'/%3E%3C/g%3E%3Crect x='56' y='60' width='330' height='230' rx='12' fill='%230b1b24' stroke='%23336a5c'/%3E%3Crect x='56' y='60' width='330' height='30' rx='12' fill='%23142c2a'/%3E%3Cg fill='%234ade80'%3E%3Crect x='82' y='116' width='96' height='8' rx='4'/%3E%3Crect x='82' y='140' width='150' height='8' rx='4' fill='%2338bdf8' opacity='0.8'/%3E%3Crect x='100' y='164' width='118' height='8' rx='4' fill='%233d6a5f'/%3E%3Crect x='100' y='188' width='200' height='8' rx='4' fill='%233d6a5f'/%3E%3Crect x='82' y='212' width='132' height='8' rx='4' fill='%23fbbf24' opacity='0.85'/%3E%3Crect x='100' y='236' width='86' height='8' rx='4' fill='%233d6a5f'/%3E%3C/g%3E%3Crect x='414' y='60' width='330' height='142' rx='12' fill='%23112028' stroke='%232c4f5a'/%3E%3Ccircle cx='486' cy='131' r='34' fill='none' stroke='%234ade80' stroke-width='3'/%3E%3Cpath d='M474 116l26 15-26 15z' fill='%234ade80'/%3E%3Cg fill='%233d5f68'%3E%3Crect x='546' y='104' width='164' height='8' rx='4'/%3E%3Crect x='546' y='126' width='124' height='8' rx='4'/%3E%3Crect x='546' y='148' width='146' height='8' rx='4' fill='%2338bdf8' opacity='0.5'/%3E%3C/g%3E%3Crect x='414' y='222' width='330' height='68' rx='12' fill='%23101f26' stroke='%232c4f5a'/%3E%3Cg fill='%234ade80' opacity='0.7'%3E%3Crect x='438' y='246' width='58' height='8' rx='4'/%3E%3Crect x='508' y='246' width='90' height='8' rx='4' fill='%2338bdf8'/%3E%3Crect x='610' y='246' width='60' height='8' rx='4' fill='%233d6a5f'/%3E%3Crect x='438' y='266' width='210' height='8' rx='4' fill='%232c464e'/%3E%3C/g%3E%3Crect x='56' y='316' width='688' height='84' rx='12' fill='%230d1c22' stroke='%232b4a45'/%3E%3Cpath d='M84 378l58-30 52 14 46-22 52 26 56-34 52 20 48-16 52 22 56-26' stroke='%234ade80' stroke-width='2.5' fill='none' opacity='0.75' stroke-linecap='round'/%3E%3Cg fill='%23fbbf24'%3E%3Ccircle cx='142' cy='348' r='3.5'/%3E%3Ccircle cx='318' cy='340' r='3.5'/%3E%3Ccircle cx='574' cy='342' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
+          <div class="play"><b>▶</b></div>
+        </div>
+        <div class="body">
+          <span class="chip">本周首推</span><span class="chip blue">逆向基础</span><span class="chip warm">38 分钟</span>
+          <h3>静态分析工作流第 6 集：从样本特征到报告输出</h3>
+          <p>本集完整演示一条可复用的分析方法：如何建立样本笔记、如何用交叉引用定位关键函数、如何在报告中写清楚判断依据。全程录屏，不跳步，附带结构化模板下载。</p>
+          <div class="meta">
+            <span class="au">作者 · 竹叶青</span>
+            <span class="sep"></span><span>播放 12.8 万</span>
+            <span class="sep"></span><span>点赞 6421</span>
+            <span class="sep"></span><span>收藏 2980</span>
+          </div>
+          <div class="act">
+            <button class="js-like" data-n="6421">👍 点赞</button>
+            <button class="js-fav">☆ 收藏</button>
+            <button data-open="comment">💬 评论 186</button>
+            <button class="js-copy">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+
+      <div>
+        <ul class="vlist">
+          <li class="vitem">
+            <span class="idx">01</span>
+            <div>
+              <h4>软件安装包比对实录：三个版本的安全差异在哪里</h4>
+              <p>用哈希比对、签名校验与行为快照三步法，讲清楚为什么同一软件不同来源的安装包风险差异巨大。</p>
+              <div class="meta"><span class="au">林间小径</span><span class="sep"></span><span>播放 9.4 万</span><span class="sep"></span><span>收藏 1760</span></div>
+              <div class="act"><button class="js-like" data-n="3182">👍 3182</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+          <li class="vitem">
+            <span class="idx">02</span>
+            <div>
+              <h4>Python 脚本自动化：给日常重复操作写一个可靠小工具</h4>
+              <p>从需求拆解到异常处理，完整构建一个可长期运行的本地工具，重点讲解容错与日志记录的设计。</p>
+              <div class="meta"><span class="au">代码散步者</span><span class="sep"></span><span>播放 7.1 万</span><span class="sep"></span><span>收藏 2210</span></div>
+              <div class="act"><button class="js-like" data-n="2564">👍 2564</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+          <li class="vitem">
+            <span class="idx">03</span>
+            <div>
+              <h4>十六进制编辑器实战：读懂一段陌生的二进制数据</h4>
+              <p>不依赖任何现成工具模板，从字节规律出发推测数据结构，适合刚接触二进制分析的观众。</p>
+              <div class="meta"><span class="au">竹叶青</span><span class="sep"></span><span>播放 6.6 万</span><span class="sep"></span><span>收藏 1490</span></div>
+              <div class="act"><button class="js-like" data-n="2103">👍 2103</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+          <li class="vitem">
+            <span class="idx">04</span>
+            <div>
+              <h4>插件开发从零开始：给常用软件写一个真正好用的小功能</h4>
+              <p>从接口文档阅读到第一版可用插件，包含调试技巧与兼容性测试，交付完整的可运行工程。</p>
+              <div class="meta"><span class="au">深夜键盘</span><span class="sep"></span><span>播放 5.2 万</span><span class="sep"></span><span>收藏 1188</span></div>
+              <div class="act"><button class="js-like" data-n="1876">👍 1876</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+          <li class="vitem">
+            <span class="idx">05</span>
+            <div>
+              <h4>网络请求抓包分析：看懂一次数据交互的完整链路</h4>
+              <p>以一次真实的请求往返为例，讲清协议分层、字段含义与常见异常排查路径。</p>
+              <div class="meta"><span class="au">林间小径</span><span class="sep"></span><span>播放 4.8 万</span><span class="sep"></span><span>收藏 964</span></div>
+              <div class="act"><button class="js-like" data-n="1442">👍 1442</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+          <li class="vitem">
+            <span class="idx">06</span>
+            <div>
+              <h4>加密算法可视化：把一行代码变成一张流程图</h4>
+              <p>边讲边画，从抽象公式落到具体实现，帮助初学者建立对加密流程的直观理解。</p>
+              <div class="meta"><span class="au">白噪音</span><span class="sep"></span><span>播放 4.1 万</span><span class="sep"></span><span>收藏 890</span></div>
+              <div class="act"><button class="js-like" data-n="1288">👍 1288</button><button class="js-fav">☆ 收藏</button></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- M15 关键词解析 / 深度解析 -->
+<section class="sec s-parse" id="parse">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">深度解析</div>
+      <h2>为什么“吾爱破解版官网入口”值得被认真理解</h2>
+      <p>在一个信息过载的时代，找到一个稳定、真实、可追溯的技术内容来源，比找到某个具体工具更困难。这里是我们对这个关键词的完整说明。</p>
+    </div>
+
+    <div class="parse-grid">
+      <aside class="parse-aside">
+        <div class="parse-toc">
+          <div class="tt">本页目录</div>
+          <a href="#p1">一、从名字到定位：这个社区在做什么</a>
+          <a href="#p2">二、内容准则：专业、正版与边界意识</a>
+          <a href="#p3">三、创作者生态：让技术表达获得回报</a>
+          <a href="#p4">四、如何看待“入口”这个词</a>
+        </div>
+      </aside>
+
+      <div class="parse-body">
+        <h3 id="p1">一、从名字到定位：这个社区在做什么</h3>
+        <p>“吾爱破解版官网入口”这组词组合在一起，指向的并不是某个单一的下载页面，而是一类长期存在的技术内容需求：用户希望快速、准确地找到一个以软件技术为核心的社区，在那里能看到真实的技术讨论、可复现的操作过程，以及有据可查的资料。<strong>本站作为该技术方向的视频品牌官网，把这种需求转化成了可观看的内容生态</strong>：不是堆砌资源链接，而是把方法、判断和风险讲清楚。</p>
+        <p>在内容组织上，我们把技术内容分成四条主线：其一是使用与效率，围绕日常软件的正确用法、配置技巧与自动化方案；其二是分析与理解，包括二进制结构、调试流程、样本观察等偏研究性的内容；其三是开发与工程，覆盖脚本、插件、工具链与调试方法；其四是安全与合规，讲清楚什么能做、什么不能做，以及为什么。四条主线互相支撑，构成一个完整的技术认知路径，而不是零散的技巧合集。</p>
+        <p>对第一次接触本站的观众，我们建议从“使用方法”类内容开始，先建立对工具和信息来源的判断能力，再逐步进入分析类内容。这样做的原因很实际：<strong>技术能力提升最快的方式，是先知道边界在哪里</strong>。很多初学者卡住，并不是因为某个工具不会用，而是因为没有建立起“这个结果是否可信”的判断标准。</p>
+
+        <h3 id="p2">二、内容准则：专业、正版与边界意识</h3>
+        <p>这是一个需要明确表态的问题。作为一个持续运营的技术视频社区，我们对内容有一条不能让步的准则：<strong>所有教程围绕正版软件、公开文档与合法授权环境展开</strong>。也就是说，我们讲原理、讲流程、讲工具的使用方法，但不提供、也不鼓励任何绕过授权的具体操作。这条准则看起来限制了内容范围，实际上让社区走得更远：因为只有边界清晰，创作者才愿意长期投入，企业才愿意合作，用户才敢于信任。</p>
+        <p>具体到执行层面，我们有三道流程。第一道是选题评估，涉及软件授权状态、数据来源和演示环境的选题会在策划阶段被讨论；第二道是内容复核，视频上线前由至少一位非作者的编辑完整观看，核对演示步骤是否可复现、资料引用是否注明出处；第三道是上线后回访，如果社区反馈某条内容存在表述不当，我们会在一周内修订说明并更新描述。这套流程不追求速度，追求的是<strong>可被检验的品质</strong>。</p>
+        <div class="parse-quote">我们始终认为，一个技术社区真正的价值不在于它提供了多少工具，而在于它培养了多少具备正确判断力的人。工具会过时，判断力不会。</div>
+        <p>也正因为如此，本站的关键词并不是“资源”两个字，而是“理解”。你在视频里看到的每一次断点、每一次字段比对、每一份分析笔记，最终都指向同一个目标：让你在面对一个陌生软件时，有能力自己得出判断，而不是依赖他人现成的结论。</p>
+
+        <h3 id="p3">三、创作者生态：让技术表达获得回报</h3>
+        <p>技术内容创作是一件回报周期很长的事。一条二十多分钟的操作视频，前期准备往往需要数天：搭环境、跑通流程、录制备份、剪辑字幕、补充说明。如果只靠热情，很难持续。因此我们在社区内建立了分层的内容激励结构：基础层是流量分成，按有效播放结算；进阶层是专题共创，由平台与创作者共同策划系列内容，提供制作支持；顶层是作者认证与品牌合作，让优秀的技术表达能够对接真实的企业需求。</p>
+        <p>目前社区内的认证创作者超过一百二十位，覆盖安全研究、逆向分析、前端工程、自动化脚本、数据可视化等方向。他们中的大多数并不是全职博主，而是在真实工作岗位上的一线开发者与研究者。<strong>这种“仍在现场”的状态，是内容真实度的重要保证</strong>：他们讲的问题，往往是昨天刚刚遇到的。我们更愿意把平台定位成一个协作空间，而不是一个展示橱窗。</p>
+        <p>对希望加入的创作者，我们的建议是先把第一件事做好：选一个你真正解决过的问题，把它拆成可以被跟随的步骤。不需要追求题材的宏大，也不需要模仿他人的表达节奏。社区里口碑最好的几条视频，讲的都是非常具体的细节，比如“某个配置项为什么必须放在这一行”“某次报错背后其实是权限问题”。<strong>具体的细节，才有长期的生命力</strong>。</p>
+
+        <h3 id="p4">四、如何看待“入口”这个词</h3>
+        <p>很多用户是通过“入口”这个词找到本站的。我们理解这种搜索习惯背后是一种效率诉求：希望少走弯路。因此本站把首页设计成了一个清晰的导航入口：顶部公告条发布最新内容更新与活动报名信息，主导航直达精品内容、技术解析、专题企划、创作者、榜单口碑与帮助中心，搜索框在输入时即时给出方向提示。所有这些设计的目标只有一个——让有价值的内容更容易被找到。</p>
+        <p>但我们也想提醒一句：任何所谓“入口”，最终都只是起点。真正决定收获的，是你打开内容之后做了什么。是完整看完了操作步骤，是动手复现了流程，还是在评论区提出了一个更深入的问题。<strong>技术社区的活力从来不来自页面本身，而来自每一个认真对待内容的人</strong>。这也是我们持续更新企业动态、维护创作者名录、开放投稿通道的原因：让入口之后的每一步，都有真实的人在场。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 专题企划 -->
+<section class="sec" id="topics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">专题企划</div>
+      <h2>吾爱破解版官网入口的品牌专题与共创企划</h2>
+      <p>专题是平台与创作者共同策划的内容单元，通常围绕一个明确的问题展开，持续更新，允许被订阅和讨论。</p>
+    </div>
+
+    <div class="topic-grid">
+      <article class="topic">
+        <div class="status"><i></i>更新中 · 第 8 期已上线</div>
+        <h3>逆向工程入门三十讲</h3>
+        <p>为零基础观众设计的一条完整学习路径，从工具环境搭建开始，逐讲推进到独立完成一次完整分析。</p>
+        <ul>
+          <li>第 8 讲 交叉引用与函数识别<span>18 分钟</span></li>
+          <li>第 7 讲 调试器的断点策略<span>22 分钟</span></li>
+          <li>第 6 讲 十六进制视图速读<span>16 分钟</span></li>
+        </ul>
+      </article>
+
+      <article class="topic">
+        <div class="status"><i></i>更新中 · 招募共创者</div>
+        <h3>我的第一份安全报告</h3>
+        <p>面向有基础但缺少输出经验的创作者，教你把一次分析过程整理成一份结构清晰、可被引用的书面报告。</p>
+        <ul>
+          <li>报告结构模板与常见误区<span>图文</span></li>
+          <li>证据链如何组织才可信<span>24 分钟</span></li>
+          <li>从笔记到成稿的四稿法<span>19 分钟</span></li>
+        </ul>
+      </article>
+
+      <article class="topic">
+        <div class="status done"><i></i>已完结 · 共 12 期</div>
+        <h3>工具链的效率革命</h3>
+        <p>一期一个真实工作场景，讲清楚一个工具为什么被选择，以及在长期使用中需要注意哪些维护细节。</p>
+        <ul>
+          <li>自动化脚本的容错设计<span>21 分钟</span></li>
+          <li>本地开发环境一致性方案<span>17 分钟</span></li>
+          <li>日志与可观测性入门<span>20 分钟</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S5 创作者矩阵 -->
+<section class="sec s-author" id="authors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">创作者矩阵</div>
+      <h2>支撑吾爱破解版官网入口内容生态的人</h2>
+      <p>他们是一线的开发者、研究者与长期实践者。这里展示的是经过认证并持续更新内容的创作者。</p>
+    </div>
+
+    <div class="author-grid">
+      <article class="author">
+        <div class="avatar a1">竹</div>
+        <div>
+          <div class="nm">竹叶青 <em>认证作者</em></div>
+          <div class="field">擅长：二进制分析 · 调试工作流</div>
+          <p class="desc">八年安全研究方向从业者，习惯把复杂流程拆成可复现的步骤。代表作《静态分析工作流》系列累计播放超三百万，风格克制，注重证据与逻辑。</p>
+          <div class="nums"><span>作品 <b>86</b></span><span>粉丝 <b>12.4 万</b></span></div>
+          <button class="more" data-open="author" data-name="竹叶青">查看作者档案 →</button>
+        </div>
+      </article>
+
+      <article class="author">
+        <div class="avatar a2">林</div>
+        <div>
+          <div class="nm">林间小径 <em>认证作者</em></div>
+          <div class="field">擅长：软件安全 · 版本比对</div>
+          <p class="desc">软件工程背景，擅长用对比的方式讲清楚差异。视频里很少出现夸张表达，更愿意把时间花在展示每一步操作背后的原因与验证方法上。</p>
+          <div class="nums"><span>作品 <b>63</b></span><span>粉丝 <b>9.1 万</b></span></div>
+          <button class="more" data-open="author" data-name="林间小径">查看作者档案 →</button>
+        </div>
+      </article>
+
+      <article class="author">
+        <div class="avatar a3">代</div>
+        <div>
+          <div class="nm">代码散步者 <em>认证作者</em></div>
+          <div class="field">擅长：Python · 自动化工具</div>
+          <p class="desc">把写脚本当作日常散步的人。内容偏向实用主义，每条视频都会附带可直接运行的工程文件，同时强调代码的可维护性与异常处理。</p>
+          <div class="nums"><span>作品 <b>94</b></span><span>粉丝 <b>15.8 万</b></span></div>
+          <button class="more" data-open="author" data-name="代码散步者">查看作者档案 →</button>
+        </div>
+      </article>
+
+      <article class="author">
+        <div class="avatar a4">深</div>
+        <div>
+          <div class="nm">深夜键盘 <em>认证作者</em></div>
+          <div class="field">擅长：插件开发 · 前端工程</div>
+          <p class="desc">白天写业务代码，夜里写插件。喜欢研究工具的边界，也乐于分享失败经验。她认为一条好的技术视频，应该让人看完就想打开编辑器试一次。</p>
+          <div class="nums"><span>作品 <b>51</b></span><span>粉丝 <b>7.6 万</b></span></div>
+          <button class="more" data-open="author" data-name="深夜键盘">查看作者档案 →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S6 榜单 + 评价 -->
+<section class="sec s-board" id="board">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">榜单与口碑</div>
+      <h2>吾爱破解版官网入口的社区热度与真实评价</h2>
+      <p>榜单按近三十日综合活跃度计算，包含播放、收藏、讨论与作者更新频率；评价来自社区成员的真实反馈。</p>
+    </div>
+
+    <div class="board-grid">
+      <div>
+        <h3 style="margin-bottom:14px">本周热度榜</h3>
+        <ul class="rank-list">
+          <li><span class="rk">1</span><div class="rt">静态分析工作流第 6 集<small>竹叶青 · 逆向基础</small></div><span class="growth">+42%</span></li>
+          <li><span class="rk">2</span><div class="rt">安装包比对实录<small>林间小径 · 软件安全</small></div><span class="growth">+31%</span></li>
+          <li><span class="rk">3</span><div class="rt">Python 自动化脚本<small>代码散步者 · 工具开发</small></div><span class="growth">+26%</span></li>
+          <li><span class="rk">4</span><div class="rt">十六进制编辑器实战<small>竹叶青 · 二进制</small></div><span class="growth">+19%</span></li>
+          <li><span class="rk">5</span><div class="rt">插件开发从零开始<small>深夜键盘 · 前端工程</small></div><span class="growth">+15%</span></li>
+          <li><span class="rk">6</span><div class="rt">加密算法可视化<small>白噪音 · 基础知识</small></div><span class="growth">+11%</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:14px">社区评价</h3>
+        <div class="comments">
+          <div class="cmt">
+            <div class="ch"><span class="mini">阿</span><span class="cn">阿哲不加班</span><span class="ct">2 天前</span></div>
+            <p>追了《静态分析工作流》整个系列，最大的收获不是学了某个工具，而是知道了分析一件事该按什么顺序想。第 6 集的报告模板我直接用在了工作里。</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="cmt">
+            <div class="ch"><span class="mini" style="background:linear-gradient(135deg,#fbbf24,#fb7185)">小</span><span class="cn">小满</span><span class="ct">4 天前</span></div>
+            <p>内容质量很稳，而且会标注环境版本，这点太重要了。以前看教程最怕照着做跑不通，这里基本没踩过坑。</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="cmt">
+            <div class="ch"><span class="mini" style="background:linear-gradient(135deg,#93c5fd,#818cf8)">C</span><span class="cn">Chen_1993</span><span class="ct">5 天前</span></div>
+            <p>希望多出一些偏工程实践的内容，比如团队协作里怎么统一环境。整体已经很好了，节奏不拖沓。</p>
+            <div class="stars">★★★★☆</div>
+          </div>
+          <div class="cmt">
+            <div class="ch"><span class="mini" style="background:linear-gradient(135deg,#f9a8d4,#c084fc)">柚</span><span class="cn">柚子汽水</span><span class="ct">1 周前</span></div>
+            <p>作为刚入门的人，最喜欢的是视频里会解释“为什么这一步要这样做”。很多教程只告诉你点哪里，这里会讲原因。</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="cmt">
+            <div class="ch"><span class="mini">老</span><span class="cn">老鹿</span><span class="ct">1 周前</span></div>
+            <p>评论区氛围是少见的干净，讨论都围绕技术本身。作者也会回复，这点很难得。</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="cmt">
+            <div class="ch"><span class="mini" style="background:linear-gradient(135deg,#4ade80,#38bdf8)">N</span><span class="cn">Nova</span><span class="ct">2 周前</span></div>
+            <p>专题企划的编排很用心，从入门到进阶有路径感。唯一建议是希望能加个进度标记，方便知道自己学到哪。</p>
+            <div class="stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 辅助区：FAQ + 企业动态 + 合作伙伴 -->
+<section class="sec s-aux" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">帮助与动态</div>
+      <h2>关于吾爱破解版官网入口的常见问题与品牌动态</h2>
+      <p>如果你对内容准则、投稿流程或创作者认证有疑问，可以先在这里寻找答案。</p>
+    </div>
+
+    <div class="aux-grid">
+      <div>
+        <details open>
+          <summary>本站内容主要覆盖哪些技术方向？</summary>
+          <div class="dc">主要分为四类：软件使用与效率工具、二进制与逆向分析基础、开发与自动化脚本、安全与合规常识。每个方向都有对应的专题企划，可以从专题页按顺序观看。</div>
+        </details>
+        <details>
+          <summary>如何申请成为认证创作者？</summary>
+          <div class="dc">需先发布至少三条完整原创视频，内容通过编辑复核后，可在创作者页面提交认证申请。我们会核对作品的原创性、可复现性与资料引用情况，通常在一周内给出结果。</div>
+        </details>
+        <details>
+          <summary>视频中的演示环境可以复现吗？</summary>
+          <div class="dc">可以。我们要求创作者在描述中写明系统版本、软件版本与关键配置。部分内容会附带模板或工程文件，可在对应视频详情页下载。</div>
+        </details>
+        <details>
+          <summary>内容是否会涉及未经授权的操作？</summary>
+          <div class="dc">不会。本站所有教程围绕正版软件、公开文档与合法授权环境展开，讲原理、讲流程、讲工具使用，不提供绕过授权的操作步骤，也欢迎社区对不当表述进行反馈。</div>
+        </details>
+        <details>
+          <summary>投稿后多久会收到处理结果？</summary>
+          <div class="dc">一般五个工作日内完成初审。若涉及需要进一步核实的技术细节，可能会延长至十个工作日。无论结果如何，我们都会给出具体说明。</div>
+        </details>
+        <details>
+          <summary>可以在站内引用他人的分析结论吗？</summary>
+          <div class="dc">可以，但必须注明出处并附上原始链接。我们鼓励在前人结论上推进，而不是简单转述。若发现引用未标注，编辑部会要求补充说明。</div>
+        </details>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:14px">企业动态 · 官方发布</h3>
+        <ul class="dyn">
+          <li><span class="dt">2026-11-24</span><div class="dd"><b>内容更新</b>「逆向工程入门三十讲」第 8 讲上线，新增配套笔记模板。</div></li>
+          <li><span class="dt">2026-11-19</span><div class="dd"><b>活动报名</b>创作者的第二种表达——技术写作工作坊开放报名，限 60 人。</div></li>
+          <li><span class="dt">2026-11-12</span><div class="dd"><b>产品优化</b>视频详情页新增章节导航，长视频可按知识点跳转。</div></li>
+          <li><span class="dt">2026-11-05</span><div class="dd"><b>官方发布</b>发布社区内容准则修订版，明确资料引用与授权说明要求。</div></li>
+        </ul>
+
+        <h3 style="margin:26px 0 14px">合作品牌与伙伴</h3>
+        <div class="partners">
+          <div><span></span>开源工具社区</div>
+          <div><span></span>高校信息安全实验室</div>
+          <div><span></span>开发者技术周刊</div>
+          <div><span></span>独立软件开发者联盟</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="mark">吾</span><span>吾爱破解版官网入口</span></div>
+        <p>专注软件技术交流的原创视频社区。我们坚持正版、专业、可复现的内容标准，为创作者与企业搭建高品质内容生态。本站为品牌官方网站，持续运营中。</p>
+      </div>
+      <div class="foot-col">
+        <h4>内容导航</h4>
+        <a href="#feature">精品内容</a>
+        <a href="#parse">技术解析</a>
+        <a href="#topics">专题企划</a>
+        <a href="#authors">创作者</a>
+      </div>
+      <div class="foot-col">
+        <h4>社区参与</h4>
+        <a href="#" data-open="submit">投稿入口</a>
+        <a href="#" data-open="share">分享本站</a>
+        <a href="#board">榜单口碑</a>
+        <a href="#faq">帮助中心</a>
+      </div>
+      <div class="foot-col">
+        <h4>关于我们</h4>
+        <span>内容准则</span>
+        <span>创作者认证</span>
+        <span>合作与商务</span>
+        <span>反馈与举报</span>
+      </div>
+    </div>
+    <div class="copy">
+      <span>吾爱破解版官网入口 · 版权所有 © 2026 本页面所有原创内容受版权保护，未经授权禁止转载。</span>
+      <span class="lic">持续运营中 · 社区内容由创作者共创</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 评论弹窗 -->
+<div class="modal-mask" id="m-comment">
+  <div class="modal">
+    <h3>发表你的看法</h3>
+    <p>社区鼓励围绕技术本身的讨论。请保持友善，引用他人结论时注明出处。</p>
+    <textarea id="commentText" rows="4" placeholder="写下你对这条内容的疑问或补充……"></textarea>
+    <div class="m-act">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-main" id="sendComment">提交评论</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作者弹窗 -->
+<div class="modal-mask" id="m-author">
+  <div class="modal">
+    <h3 id="authorTitle">创作者档案</h3>
+    <p>该创作者已在平台完成认证，持续更新原创技术内容。如需合作或约稿，可通过站内反馈渠道联系编辑部转达。</p>
+    <div class="m-act">
+      <button class="btn btn-ghost" data-close>关闭</button>
+      <button class="btn btn-main" data-close>关注</button>
+    </div>
+  </div>
+</div>
+
+<!-- 投稿弹窗 -->
+<div class="modal-mask" id="m-submit">
+  <div class="modal">
+    <h3>投稿入口</h3>
+    <p>提交你的选题或成片链接，编辑部会在五个工作日内给出初审意见。建议先阅读社区内容准则。</p>
+    <input type="text" placeholder="作品标题" aria-label="作品标题">
+    <textarea rows="3" placeholder="一句话说明你想讲清楚什么问题……" aria-label="作品说明"></textarea>
+    <div class="m-act">
+      <button class="btn btn-ghost" data-close>稍后再说</button>
+      <button class="btn btn-main" id="sendSubmit">提交初审</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分享弹窗 -->
+<div class="modal-mask" id="m-share">
+  <div class="modal">
+    <h3>分享本站</h3>
+    <p>把这页内容分享给需要的朋友，或者复制链接保存到自己的笔记里。</p>
+    <div class="m-act">
+      <button class="btn btn-ghost" data-close>关闭</button>
+      <button class="btn btn-main" id="copyShare">复制链接</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">操作完成</div>
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mnav = document.getElementById('mobileNav');
+  if(burger){
+    burger.addEventListener('click', function(){
+      mnav.classList.toggle('open');
+      burger.textContent = mnav.classList.contains('open') ? '✕' : '☰';
+    });
+    mnav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mnav.classList.remove('open');
+        burger.textContent = '☰';
+      });
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索前端反馈 */
+  var input = document.getElementById('searchInput');
+  var msg = document.getElementById('searchMsg');
+  var hints = [
+    '静态分析工作流、逆向基础、二进制结构',
+    'Python 自动化、脚本工程、异常处理',
+    '安装包比对、签名校验、版本差异',
+    '插件开发、接口文档、兼容性测试',
+    '抓包分析、协议分层、异常排查'
+  ];
+  var hideTimer = null;
+  if(input){
+    input.addEventListener('input', function(){
+      var v = input.value.trim();
+      clearTimeout(hideTimer);
+      if(!v){
+        msg.classList.remove('show');
+        return;
+      }
+      var hit = hints.filter(function(h){ return h.indexOf(v) > -1; });
+      msg.textContent = hit.length ? '可查看方向：' + hit[0] : '暂无完全匹配，可尝试“分析”“脚本”“工具”等关键词';
+      msg.classList.add('show');
+      hideTimer = setTimeout(function(){ msg.classList.remove('show'); }, 3200);
+    });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        showToast(input.value.trim() ? '正在筛选与“' + input.value.trim() + '”相关的内容' : '请输入关键词');
+      }
+    });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.search')) msg.classList.remove('show');
+    });
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.n || '0', 10);
+      var on = btn.classList.toggle('on');
+      var num = on ? base + 1 : base;
+      btn.textContent = (on ? '👍 ' : '👍 ') + num;
+      showToast(on ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.js-fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.js-copy').forEach(function(b){
+    b.addEventListener('click', copyLink);
+  });
+
+  /* 弹窗控制 */
+  var currentMask = null;
+  function openModal(id){
+    var m = document.getElementById('m-' + id);
+    if(!m) return;
+    if(currentMask) currentMask.classList.remove('show');
+    currentMask = m;
+    m.classList.add('show');
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = b.dataset.open;
+      if(id === 'author'){
+        var t = document.getElementById('authorTitle');
+        t.textContent = (b.dataset.name || '创作者') + ' · 创作者档案';
+      }
+      openModal(id);
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var mask = b.closest('.modal-mask');
+      if(mask) mask.classList.remove('show');
+    });
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) mask.classList.remove('show');
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-mask.show').forEach(function(m){ m.classList.remove('show'); });
+    }
+  });
+
+  var sendComment = document.getElementById('sendComment');
+  if(sendComment){
+    sendComment.addEventListener('click', function(){
+      var val = document.getElementById('commentText').value.trim();
+      if(!val){
+        showToast('请先写下内容再提交');
+        return;
+      }
+      document.getElementById('commentText').value = '';
+      document.getElementById('m-comment').classList.remove('show');
+      showToast('评论已提交，审核后展示');
+    });
+  }
+  var sendSubmit = document.getElementById('sendSubmit');
+  if(sendSubmit){
+    sendSubmit.addEventListener('click', function(){
+      document.getElementById('m-submit').classList.remove('show');
+      showToast('投稿已收到，编辑部将在五个工作日内回复');
+    });
+  }
+  var copyShare = document.getElementById('copyShare');
+  if(copyShare){
+    copyShare.addEventListener('click', function(){
+      document.getElementById('m-share').classList.remove('show');
+      copyLink();
+    });
+  }
+
+  /* 数字滚动 */
+  var counted = false;
+  function runCount(){
+    if(counted) return;
+    counted = true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end = parseInt(el.dataset.count, 10);
+      var em = el.querySelector('em') ? el.querySelector('em').outerHTML : '';
+      var start = 0, dur = 1300, t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.innerHTML = Math.round(start + (end - start) * eased) + em;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var statsEl = document.querySelector('.stats');
+  if('IntersectionObserver' in window && statsEl){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ runCount(); io.disconnect(); }
+      });
+    }, { threshold: .4 });
+    io.observe(statsEl);
+  } else {
+    runCount();
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+  </html>
